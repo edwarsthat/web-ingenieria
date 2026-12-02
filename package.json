@@ -1,7 +1,8 @@
 {
-  "name": "web-page",
+  "name": "sigmapro",
   "type": "module",
-  "version": "0.0.2",
+  "version": "0.1.0",
+  "packageManager": "pnpm@12.6.0",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -10,16 +11,12 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.9.10",
-    "@tailwindcss/vite": "4.3.3",
-    "astro": "7.1.6",
-    "tailwindcss": "4.3.3",
-    "typescript": "6.0.3",
-    "zod": "4.4.3"
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.13",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "@astrojs/cloudflare": "14.1.7"
-  },
-  "overrides": {
-    "sharp": "0.35.3"
+    "@astrojs/cloudflare": "^14.4.9"
   }
 }

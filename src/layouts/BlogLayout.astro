@@ -1,0 +1,86 @@
+---
+import Layout from './Layout.astro';
+import logo from '../assets/logo.svg';
+import type { Lang } from '../i18n/ui';
+import { getDict } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  summary: string;
+  author: string;
+  date: Date;
+  tags?: string[];
+}
+
+const { lang, title, summary, author, date, tags = [] } = Astro.props;
+const t = getDict(lang);
+const locale = lang === 'es' ? 'es-CO' : 'en-US';
+const fmtDate = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+---
+
+<Layout lang={lang} title={`${title} — SigmaPro`} description={summary}>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href={`/${lang}/`} aria-label="SigmaPro">
+        <img src={logo.src} width={logo.width} height={logo.height} alt="SigmaPro" />
+      </a>
+      <a class="back" href={`/${lang}/#${t.nav.blogs.toLowerCase()}`}>← {t.blogs.back}</a>
+    </header>
+
+    <article class="article">
+      <div class="eyebrow">{t.blogs.eyebrow}</div>
+      <h1>{title}</h1>
+      <div class="meta">
+        <span>{t.blogs.by} {author}</span><span>·</span><span>{fmtDate}</span>
+      </div>
+      {tags.length > 0 && (
+        <div class="tags">{tags.map((tag) => <span class="tag">{tag}</span>)}</div>
+      )}
+      <div class="prose">
+        <slot />
+      </div>
+    </article>
+
+    <footer class="foot">
+      <div class="tri">
+        <i style="background:var(--navy)"></i>
+        <i style="background:var(--teal)"></i>
+        <i style="background:var(--green)"></i>
+      </div>
+      <div set:html={`${t.brand.org} · ${t.brand.tagline}`}></div>
+    </footer>
+  </div>
+</Layout>
+
+<style>
+  .page { max-width: 760px; margin: 0 auto; padding: 32px clamp(20px, 5vw, 40px) 96px; min-height: 100vh; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 40px; }
+  .brand img { width: 150px; height: auto; display: block; }
+  .back { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--ink-3); white-space: nowrap; }
+  .back:hover { color: var(--navy); }
+
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); display: flex; gap: 12px; align-items: center; }
+  .eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; }
+  .article h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.05; letter-spacing: -.025em; margin: 18px 0 20px; max-width: 20ch; }
+  .meta { font-family: var(--mono); font-size: 12px; color: var(--ink-3); display: flex; gap: 8px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--ink-2); border: 1px solid var(--rule); border-radius: 999px; padding: 4px 12px; }
+
+  .prose { margin-top: 44px; font-size: 18px; line-height: 1.72; color: var(--ink-2); }
+  .prose :global(h2) { font-family: var(--display); font-size: 26px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); line-height: 1.2; margin: 48px 0 16px; }
+  .prose :global(h3) { font-family: var(--display); font-size: 21px; font-weight: 700; color: var(--ink); margin: 36px 0 12px; }
+  .prose :global(p) { margin: 0 0 20px; }
+  .prose :global(a) { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+  .prose :global(strong) { color: var(--ink); font-weight: 700; }
+  .prose :global(ul), .prose :global(ol) { margin: 0 0 20px; padding-left: 22px; }
+  .prose :global(li) { margin-bottom: 8px; }
+  .prose :global(blockquote) { margin: 28px 0; padding: 4px 0 4px 22px; border-left: 2px solid var(--green); font-family: var(--mono); font-size: 15px; color: var(--ink); }
+  .prose :global(img) { max-width: 100%; height: auto; border-radius: 6px; margin: 28px 0; display: block; }
+  .prose :global(code) { font-family: var(--mono); font-size: .9em; background: var(--paper-2); padding: 2px 6px; border-radius: 4px; }
+  .prose :global(hr) { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+
+  .foot { display: flex; flex-direction: column; gap: 12px; margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: 11px; color: var(--ink-3); letter-spacing: .04em; }
+  .tri { display: flex; height: 4px; width: 72px; }
+  .tri i { flex: 1; }
+</style>

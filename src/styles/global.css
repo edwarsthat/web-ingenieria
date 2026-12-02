@@ -1,138 +1,80 @@
-@import "tailwindcss";
-
-/* ============================================================
-   PALETA SIGMAPRO — fuente única de verdad
-   Definida en @theme → Tailwind genera utilidades automáticamente
-   (bg-primary, text-text-secondary, border-border-subtle, …)
-   y expone cada token como var(--color-*) en :root.
-
-   Regla 60-30-10:
-     60% → superficies (--color-surface / --color-page)
-     30% → azul en estructura (--color-primary y escala blue)
-     10% → verde solo en CTAs (--color-accent)
-   ============================================================ */
-
-@theme static {
-  /* ── Escala azul ──────────────────────────────────────────── */
-  --color-blue-50:  #eff4ff;
-  --color-blue-100: #dbe6fe;
-  --color-blue-200: #bfd3fe;
-  --color-blue-300: #93b4fd;
-  --color-blue-400: #5c8cfa;
-  --color-blue-500: #2563eb;
-  --color-blue-600: #1d4fc7;
-  --color-blue-700: #1a3fa0;
-  --color-blue-800: #1b3480;
-  --color-blue-900: #182b66;
-  --color-blue-950: #0f1b42;
-
-  /* ── Escala verde ─────────────────────────────────────────── */
-  --color-green-50:  #eefbf3;
-  --color-green-100: #d7f5e3;
-  --color-green-200: #b2eacb;
-  --color-green-300: #7fdba9;
-  --color-green-400: #48d17c;
-  --color-green-500: #22c55e;
-  --color-green-600: #16a34a;
-  --color-green-700: #0f7c38;
-  --color-green-800: #0e622f;
-  --color-green-900: #0c4e27;
-
-  /* ── Escala neutra ────────────────────────────────────────── */
-  --color-slate-25:  #f8f9fa;
-  --color-slate-50:  #f3f4f6;
-  --color-slate-100: #e7e9ec;
-  --color-slate-200: #d3d6db;
-  --color-slate-300: #b2b2b2;
-  --color-slate-400: #9498a0;
-  --color-slate-500: #767b85;
-  --color-slate-600: #5b606b;
-  --color-slate-700: #454952;
-  --color-slate-800: #2e3138;
-  --color-slate-900: #1c1e22;
-  --color-slate-950: #101114;
-
-  /* ── Estado ───────────────────────────────────────────────── */
-  --color-red-500:   #dc2626;
-  --color-red-600:   #b91c1c;
-  --color-amber-500: #f59e0b;
-  --color-amber-600: #d97706;
-
-  /* ── Marca ────────────────────────────────────────────────── */
-  --color-primary:        var(--color-blue-500);
-  --color-primary-hover:  var(--color-blue-600);
-  --color-primary-active: var(--color-blue-700);
-  --color-primary-subtle: var(--color-blue-50);
-
-  --color-accent:         var(--color-green-500);
-  --color-accent-hover:   var(--color-green-600);
-  --color-accent-subtle:  var(--color-green-50);
-
-  /* ── Semánticos de estado ─────────────────────────────────── */
-  --color-danger:        var(--color-red-500);
-  --color-danger-hover:  var(--color-red-600);
-  --color-warning:       var(--color-amber-500);
-  --color-success:       var(--color-green-600);
-  --color-info:          var(--color-blue-500);
-
-  /* ── Superficies ──────────────────────────────────────────── */
-  --color-page:          var(--color-slate-25);   /* fondo de página / secciones alternas */
-  --color-surface:       #ffffff;                 /* tarjetas y paneles */
-  --color-surface-alt:   var(--color-slate-50);   /* pills, chips, fondos sutiles */
-  --color-inverse:       var(--color-slate-950);  /* hero, footer, bloques oscuros */
-  --color-inverse-alt:   var(--color-blue-950);   /* variante marino sobre oscuro */
-
-  /* ── Bordes ───────────────────────────────────────────────── */
-  --color-border-subtle:  var(--color-slate-100);
-  --color-border-default: var(--color-slate-200);
-  --color-border-strong:  var(--color-slate-400);
-
-  /* ── Texto ────────────────────────────────────────────────── */
-  --color-text-primary:    var(--color-slate-900);
-  --color-text-secondary:  var(--color-slate-600);
-  --color-text-tertiary:   var(--color-slate-400);
-  --color-text-on-primary: #ffffff;
-  --color-text-on-inverse: var(--color-slate-50);
-  --color-text-link:       var(--color-blue-600);
-  --color-text-link-hover: var(--color-blue-700);
-
-  /* ══════════════════════════════════════════════════════════
-     ALIAS HEREDADOS — nombres usados por los componentes.
-     Se mantienen para no reescribir ~380 referencias; ahora
-     apuntan a la paleta de arriba.
-     ══════════════════════════════════════════════════════════ */
-  --color-base:         var(--color-surface);        /* fondo de tarjetas/superficies */
-  --color-text:         var(--color-text-primary);
-  --color-contrast:     var(--color-blue-400);       /* acento sobre fondo oscuro */
-  --color-green:        var(--color-accent);
-  --color-green-soft:   var(--color-accent-hover);
-  --color-surface-2:    var(--color-surface-alt);
-  --color-border:       var(--color-border-default);
-  --color-border-hover: color-mix(in srgb, var(--color-primary) 35%, transparent);
+/* ===== Fuentes self-hosted ===== */
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/schibsted-latinext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/schibsted-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/plexmono-400-latinext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/plexmono-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/plexmono-500-latinext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/plexmono-500-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* ── Scroll reveal ─────────────────────────────────────────── */
-/* opacity: 0 sólo cuando JS está disponible (clase .no-js se elimina
-   con un inline script síncrono antes del primer paint).            */
-html:not(.no-js) [data-reveal] {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 480ms cubic-bezier(0.25, 1, 0.5, 1),
-              transform 480ms cubic-bezier(0.25, 1, 0.5, 1);
+/* ===== Tokens ===== */
+:root {
+  --navy: #022E53;
+  --teal: #008B88;
+  --green: #4EAB02;
+  --paper: #F4F5F1;
+  --paper-2: #EBEDE6;
+  --ink: #022E53;
+  --ink-2: #3E5670;
+  --ink-3: #6B7D8F;
+  --rule: #D6DAD2;
+  --display: 'Schibsted Grotesk', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
-html:not(.no-js) [data-reveal].is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-html:not(.no-js) [data-delay="1"] { transition-delay:  80ms; }
-html:not(.no-js) [data-delay="2"] { transition-delay: 160ms; }
-html:not(.no-js) [data-delay="3"] { transition-delay: 240ms; }
-html:not(.no-js) [data-delay="4"] { transition-delay: 320ms; }
 
-@media (prefers-reduced-motion: reduce) {
-  html:not(.no-js) [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--display);
+  -webkit-font-smoothing: antialiased;
 }
+a { color: var(--teal); text-decoration: none; }
+a:hover { color: var(--navy); }
+button { font: inherit; }
+h1, h2 { margin: 0; font-weight: 700; letter-spacing: -.025em; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }

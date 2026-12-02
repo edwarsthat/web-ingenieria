@@ -1,46 +1,64 @@
-# Astro Starter Kit: Basics
+# SigmaPro S.A.S. — Sitio web
 
-```sh
-npm create astro@latest -- --template basics
+Sitio corporativo de **SigmaPro S.A.S.** construido con [Astro](https://astro.build), basado en el diseño *SigmaPro v2*.
+
+- **Astro 7** · **Tailwind 4** · adaptador **Cloudflare**
+- Diseño de una sola página tipo "slides" (Inicio · Servicios · Proyectos · Nosotros · Blogs · Contacto)
+- Bilingüe **español / inglés** (`/es/`, `/en/`)
+- Blogs desde *content collections* con páginas de detalle
+- Formulario de contacto con envío por **Resend**
+
+## Requisitos
+
+- Node.js 20+ (probado con Node 24)
+- [pnpm](https://pnpm.io) (gestor de paquetes del proyecto — ver `packageManager` en `package.json`)
+
+## Scripts
+
+```bash
+pnpm install     # instalar dependencias
+pnpm dev         # servidor de desarrollo (http://localhost:4321)
+pnpm build       # compilar a dist/
+pnpm preview     # previsualizar el build
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+> La primera instalación aprueba los scripts de build de `esbuild` y `workerd`
+> (ya configurado en `pnpm-workspace.yaml`). Si pnpm los bloquea, ejecuta:
+> `pnpm approve-builds esbuild workerd --yes`.
 
-## 🚀 Project Structure
+## Variables de entorno
 
-Inside of your Astro project, you'll see the following folders and files:
+Copia `.env.example` a `.env` y completa:
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+| Variable         | Descripción                                             |
+| ---------------- | ------------------------------------------------------- |
+| `RESEND_API_KEY` | API key de [Resend](https://resend.com) para el correo. |
+| `CONTACT_EMAIL`  | Correo destino de las solicitudes del formulario.       |
+
+En producción (Cloudflare Pages) configúralas en *Settings → Environment variables*.
+
+## Estructura
+
+```
+public/
+  fonts/            Fuentes self-hosted (Schibsted Grotesk, IBM Plex Mono)
+  media/            Video del proyecto
+  images/           Imágenes de blog
+src/
+  assets/           Logo y foto del hero (optimizados por Astro)
+  components/        SigmaProHome.astro  → la página de slides
+  content/blogs/     Artículos (.md) en es/en
+  i18n/ui.ts         Diccionario de textos es/en
+  layouts/           Layout base + layout de artículo
+  pages/
+    index.astro      Redirección a /es/
+    es/ · en/        Home por idioma + blogs/[slug]
+    api/contact.ts   Endpoint del formulario (Resend)
+  styles/            global.css (tokens y fuentes) + app.css (layout)
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Contenido
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- **Textos del sitio:** `src/i18n/ui.ts` (es y en en un solo lugar).
+- **Equipo:** sección *Nosotros* → `nosotros.team` en `ui.ts`.
+- **Blogs:** añade archivos `.md` en `src/content/blogs/` con `lang: "es"` o `"en"`.

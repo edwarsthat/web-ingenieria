@@ -1,4 +1,17 @@
 ---
-// Redirige automáticamente al idioma por defecto
-return Astro.redirect('/es/');
+// Redirección a la versión en español por defecto.
 ---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content="0; url=/es/" />
+    <link rel="canonical" href="/es/" />
+    <title>SigmaPro S.A.S.</title>
+    <script is:inline>window.location.replace('/es/');</script>
+  </head>
+  <body>
+    <a href="/es/">SigmaPro S.A.S.</a>
+  </body>
+</html>

@@ -4,13 +4,12 @@ export const prerender = false;
 
 export const POST: APIRoute = async ({ request }) => {
   try {
-    const body = await request.json() as Record<string, string>;
-    const { nombre, email, telefono, empresa, servicio, mensaje } = body;
+    const body = (await request.json()) as Record<string, string>;
+    const { name, email, area, message, lang } = body;
 
-    if (!nombre || !email || !mensaje) {
+    if (!name || !email || !message) {
       return res({ error: 'Faltan campos requeridos.' }, 400);
     }
-
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return res({ error: 'Email inválido.' }, 400);
     }
@@ -18,18 +17,23 @@ export const POST: APIRoute = async ({ request }) => {
     // En Cloudflare Worker usa cloudflare:workers; en dev (Node.js) usa import.meta.env
     let cfEnv: Record<string, string> = {};
     try {
-      // @ts-ignore
+      // @ts-ignore - solo disponible en runtime de Cloudflare
       const m = await import('cloudflare:workers');
       cfEnv = m.env ?? {};
-    } catch { /* entorno local */ }
+    } catch {
+      /* entorno local */
+    }
 
     const RESEND_API_KEY = cfEnv.RESEND_API_KEY ?? import.meta.env.RESEND_API_KEY;
-    const CONTACT_EMAIL  = cfEnv.CONTACT_EMAIL  ?? import.meta.env.CONTACT_EMAIL ?? 'proyectos@sigmaprosas.com';
+    const CONTACT_EMAIL =
+      cfEnv.CONTACT_EMAIL ?? import.meta.env.CONTACT_EMAIL ?? 'proyectos@sigmaprosas.com';
 
     if (!RESEND_API_KEY) {
       console.error('RESEND_API_KEY no configurada');
       return res({ error: 'Configuración del servidor incompleta.' }, 500);
     }
+
+    const origin = lang === 'en' ? 'website (EN)' : 'sitio web (ES)';
 
     const mail = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -41,15 +45,13 @@ export const POST: APIRoute = async ({ request }) => {
         from: 'SigmaPro <noreply@sigmaprosas.com>',
         to: [CONTACT_EMAIL],
         reply_to: email,
-        subject: `Contacto web: ${nombre}${servicio ? ` — ${servicio}` : ''}`,
+        subject: `Contacto web: ${name}${area ? ` — ${area}` : ''}`,
         html: `
-          <h2 style="color:#2563EB;font-family:sans-serif">Nuevo mensaje desde el sitio web</h2>
-          <p><strong>Nombre:</strong> ${esc(nombre)}</p>
-          <p><strong>Email:</strong> ${esc(email)}</p>
-          ${telefono ? `<p><strong>Teléfono:</strong> ${esc(telefono)}</p>` : ''}
-          ${empresa  ? `<p><strong>Empresa:</strong>  ${esc(empresa)}</p>`  : ''}
-          ${servicio ? `<p><strong>Servicio:</strong> ${esc(servicio)}</p>` : ''}
-          <p><strong>Mensaje:</strong><br>${esc(mensaje).replace(/\n/g, '<br>')}</p>
+          <h2 style="color:#022E53;font-family:sans-serif">Nuevo mensaje desde el ${esc(origin)}</h2>
+          <p><strong>Nombre:</strong> ${esc(name)}</p>
+          <p><strong>Correo:</strong> ${esc(email)}</p>
+          ${area ? `<p><strong>Área de interés:</strong> ${esc(area)}</p>` : ''}
+          <p><strong>Mensaje:</strong><br>${esc(message).replace(/\n/g, '<br>')}</p>
         `,
       }),
     });
@@ -57,7 +59,7 @@ export const POST: APIRoute = async ({ request }) => {
     if (!mail.ok) {
       const errBody = await mail.text();
       console.error('Resend error status:', mail.status, 'body:', errBody);
-      return res({ error: `Resend ${mail.status}: ${errBody}` }, 500);
+      return res({ error: `Resend ${mail.status}` }, 500);
     }
 
     return res({ ok: true });

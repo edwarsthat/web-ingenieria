@@ -1,7 +1,7 @@
 ---
 title:   "Heat regeneration: turning the heat you lose today into a source of efficiency"
 summary: "In many thermal processes, part of the energy the company has already paid for ends up leaving through the stack. Recovering or regenerating that heat returns it to the process, reduces fuel consumption, and advances decarbonization without switching energy sources."
-author:  "en-alejandro-vargas"
+author:  "SigmaPro"
 date:    2026-08-05
 lang:    "en"
 photo:   "/images/blog1.jpg"

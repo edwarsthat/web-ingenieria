@@ -1,7 +1,7 @@
 ---
 title:   "Regeneración de calor: convertir el calor que hoy se pierde en una fuente de eficiencia"
 summary: "En muchos procesos térmicos, una parte de la energía que la empresa ya pagó termina saliendo por la chimenea. Recuperar o regenerar ese calor permite devolverlo al proceso, reducir el consumo de combustible y avanzar en descarbonización sin cambiar de energético."
-author:  "es-alejandro-vargas"
+author:  "SigmaPro"
 date:    2026-08-05
 lang:    "es"
 photo:   "/images/blog1.jpg"

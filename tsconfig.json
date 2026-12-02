@@ -1,11 +1,5 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "compilerOptions": {
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "jsx": "preserve",
-    "jsxImportSource": "astro"
-  },
   "include": [".astro/types.d.ts", "**/*"],
   "exclude": ["dist"]
 }

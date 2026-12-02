@@ -1,0 +1,416 @@
+---
+import '../styles/app.css';
+import logo from '../assets/logo.svg';
+import hero from '../assets/hero-quemador.jpg';
+import type { Lang } from '../i18n/ui';
+import { getDict } from '../i18n/ui';
+
+export interface PostPreview {
+  slug: string;
+  title: string;
+  summary: string;
+  date: Date;
+  photo?: string;
+  author: string;
+}
+
+interface Props {
+  lang: Lang;
+  posts: PostPreview[];
+}
+
+const { lang, posts } = Astro.props;
+const t = getDict(lang);
+const other: Lang = lang === 'es' ? 'en' : 'es';
+const locale = lang === 'es' ? 'es-CO' : 'en-US';
+
+const fmtDate = (d: Date) =>
+  new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(d);
+
+const sections = [t.nav.inicio, t.nav.servicios, t.nav.proyectos, t.nav.nosotros, t.nav.blogs, t.nav.contacto];
+---
+
+<div class="app">
+  <aside class="side">
+    <a class="brand" href={`/${lang}/`} aria-label="SigmaPro">
+      <img src={logo.src} width={logo.width} height={logo.height} alt="SigmaPro" />
+    </a>
+
+    <nav class="nav" id="nav">
+      {sections.map((title, i) => (
+        <button data-go={i}><span>{`0${i + 1}`}</span><b>{title}</b></button>
+      ))}
+    </nav>
+
+    {/* Barra móvil: sección actual + botón de menú */}
+    <div class="mbar">
+      <span class="lbl"><b id="mcur">01</b> · <span id="mtitle">{sections[0]}</span></span>
+      <button class="burger" id="burger" aria-label={lang === 'es' ? 'Menú' : 'Menu'} aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
+    </div>
+
+    <div class="side-foot">
+      <div class="lang">
+        <a href={`/es/`} aria-current={lang === 'es'}>ES</a>
+        <a href={`/en/`} aria-current={lang === 'en'}>EN</a>
+      </div>
+      <div class="tri">
+        <i style="background:var(--navy)"></i>
+        <i style="background:var(--teal)"></i>
+        <i style="background:var(--green)"></i>
+      </div>
+      <div set:html={`${t.brand.org}<br>${t.brand.tagline}`}></div>
+    </div>
+  </aside>
+
+  {/* Menú móvil a pantalla completa */}
+  <div class="mnav" id="mnav">
+    <nav id="mnavList">
+      {sections.map((title, i) => (
+        <button data-go={i}><span>{`0${i + 1}`}</span>{title}</button>
+      ))}
+    </nav>
+    <div class="side-foot">
+      <div class="lang">
+        <a href={`/es/`} aria-current={lang === 'es'}>ES</a>
+        <a href={`/en/`} aria-current={lang === 'en'}>EN</a>
+      </div>
+      <div class="tri">
+        <i style="background:var(--navy)"></i>
+        <i style="background:var(--teal)"></i>
+        <i style="background:var(--green)"></i>
+      </div>
+      <div set:html={`${t.brand.org}<br>${t.brand.tagline}`}></div>
+    </div>
+  </div>
+
+  <main class="stage" id="stage">
+    <div class="progress" id="progress"></div>
+
+    {/* 01 — Inicio */}
+    <section class="win" data-title={t.nav.inicio}>
+      <div class="hero">
+        <div class="hero-l">
+          <div class="eyebrow rv">{t.inicio.eyebrow}</div>
+          <h1 class="rv">{t.inicio.h1}</h1>
+          <p class="lede rv">{t.inicio.lede}</p>
+          <div class="btns rv">
+            <button class="btn" data-go="5">{t.inicio.ctaPrimary}</button>
+            <button class="btn ghost" data-go="1">{t.inicio.ctaSecondary}</button>
+          </div>
+          <div class="stats rv">
+            {t.inicio.stats.map((s) => (
+              <div class="stat"><b>{s.num}</b><span>{s.label}</span></div>
+            ))}
+          </div>
+        </div>
+        <figure class="hero-photo rv">
+          <img src={hero.src} width={hero.width} height={hero.height} alt={t.inicio.photoAlt} />
+          <figcaption>{t.inicio.photoCaption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    {/* 02 — Servicios */}
+    <section class="win" data-title={t.nav.servicios}>
+      <div class="head">
+        <div class="eyebrow rv">{t.servicios.eyebrow}</div>
+        <h2 class="rv">{t.servicios.h2}</h2>
+      </div>
+      <div class="svc rv">
+        {t.servicios.items.map((s) => (
+          <div><span>{s.n}</span><h3>{s.title}</h3><p>{s.desc}</p></div>
+        ))}
+      </div>
+      <div class="steps rv">
+        {t.servicios.steps.map((s) => (
+          <div class="step"><b>{s.title}</b><p>{s.desc}</p></div>
+        ))}
+      </div>
+    </section>
+
+    {/* 03 — Proyectos */}
+    <section class="win" data-title={t.nav.proyectos}>
+      <div class="proj">
+        <div class="col">
+          <div class="eyebrow rv">{t.proyectos.eyebrow}</div>
+          <h2 class="rv">{t.proyectos.h2}</h2>
+          <p class="lede rv">{t.proyectos.lede}</p>
+          <div class="proj-facts rv">
+            {t.proyectos.facts.map((f) => (
+              <div><span>{f.label}</span><b>{f.value}</b></div>
+            ))}
+          </div>
+          <div class="proj-scope rv">
+            <span>{t.proyectos.scopeTitle}</span>
+            <ul>
+              {t.proyectos.scope.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+          <div class="btns rv"><button class="btn ghost" data-go="5">{t.proyectos.cta}</button></div>
+        </div>
+        <figure class="proj-media rv">
+          <video src="/media/primer-proyecto.mp4" autoplay muted loop playsinline controls></video>
+          <figcaption>{t.proyectos.videoCaption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    {/* 04 — Nosotros */}
+    <section class="win" data-title={t.nav.nosotros}>
+      <div class="about">
+        <div class="col">
+          <div class="eyebrow rv">{t.nosotros.eyebrow}</div>
+          <h2 class="rv">{t.nosotros.h2}</h2>
+          <div class="rv">
+            {t.nosotros.paragraphs.map((p) => <p class="lede">{p}</p>)}
+          </div>
+        </div>
+        <div class="prin rv">
+          {t.nosotros.principles.map((p) => (
+            <div><h3>{p.title}</h3><p>{p.desc}</p></div>
+          ))}
+        </div>
+        <div class="team rv">
+          {t.nosotros.team.map((m) => (
+            <div class="member">
+              <div class="avatar">{m.initials}</div>
+              <div><b>{m.name}</b><span>{m.role}</span></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* 05 — Blogs */}
+    <section class="win" data-title={t.nav.blogs}>
+      <div class="head">
+        <div class="eyebrow rv">{t.blogs.eyebrow}</div>
+        <h2 class="rv">{t.blogs.h2}</h2>
+      </div>
+      {posts.length === 0 ? (
+        <p class="blogs-empty rv">{t.blogs.empty}</p>
+      ) : (
+        <div class="blogs rv">
+          {posts.map((p) => (
+            <a class="post" href={`/${lang}/blogs/${p.slug}/`}>
+              <div class="img">
+                {p.photo ? <img src={p.photo} alt={p.title} /> : t.blogs.imagePlaceholder}
+              </div>
+              <div class="meta"><span>{p.author}</span><span>·</span><span>{fmtDate(p.date)}</span></div>
+              <h3>{p.title}</h3>
+              <p>{p.summary}</p>
+            </a>
+          ))}
+        </div>
+      )}
+    </section>
+
+    {/* 06 — Contacto */}
+    <section class="win" data-title={t.nav.contacto}>
+      <div class="contact">
+        <div class="col">
+          <div class="eyebrow rv">{t.contacto.eyebrow}</div>
+          <h2 class="rv">{t.contacto.h2}</h2>
+          <div class="info rv" style="margin-top:24px">
+            {t.contacto.info.map((i) => (
+              <div><span>{i.label}</span><b>{i.value}</b></div>
+            ))}
+          </div>
+        </div>
+        <div class="rv" id="formWrap">
+          <form
+            class="form"
+            id="contactForm"
+            data-lang={lang}
+            data-sent={t.contacto.sent}
+            data-error={t.contacto.error}
+            data-sending={t.contacto.sending}
+            data-submit={t.contacto.submit}
+          >
+            <div class="field">
+              <label for="f1">{t.contacto.labels.name}</label>
+              <input id="f1" name="name" placeholder={t.contacto.placeholders.name} required />
+            </div>
+            <div class="field">
+              <label for="f2">{t.contacto.labels.email}</label>
+              <input id="f2" name="email" type="email" placeholder={t.contacto.placeholders.email} required />
+            </div>
+            <div class="field">
+              <label for="f3">{t.contacto.labels.area}</label>
+              <select id="f3" name="area">
+                {t.contacto.areaOptions.map((o) => <option>{o}</option>)}
+              </select>
+            </div>
+            <div class="field">
+              <label for="f4">{t.contacto.labels.message}</label>
+              <textarea id="f4" name="message" rows="3" placeholder={t.contacto.placeholders.message}></textarea>
+            </div>
+            <div class="btns"><button class="btn" type="submit">{t.contacto.submit}</button></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div class="pager">
+      <button id="prev" aria-label={t.pager.prev}>↑</button>
+      <span><span class="cur" id="cur">01</span> / <span id="tot">06</span></span>
+      <button id="next" aria-label={t.pager.next}>↓</button>
+    </div>
+  </main>
+</div>
+
+<script>
+  const KEY = 'sigmapro-v2-window';
+  const stage = document.getElementById('stage')!;
+  const wins = Array.from(document.querySelectorAll<HTMLElement>('.win'));
+  const navButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('#nav button'));
+  const prevBtn = document.getElementById('prev') as HTMLButtonElement;
+  const nextBtn = document.getElementById('next') as HTMLButtonElement;
+  const curEl = document.getElementById('cur')!;
+  const totEl = document.getElementById('tot')!;
+  const progress = document.getElementById('progress')!;
+
+  // Menú móvil
+  const mnavButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('#mnavList button'));
+  const burger = document.getElementById('burger') as HTMLButtonElement;
+  const mcurEl = document.getElementById('mcur')!;
+  const mtitleEl = document.getElementById('mtitle')!;
+  function setMenu(open: boolean) {
+    document.body.classList.toggle('menu', open);
+    burger.setAttribute('aria-expanded', String(open));
+  }
+  burger.onclick = () => setMenu(!document.body.classList.contains('menu'));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+  totEl.textContent = '0' + wins.length;
+  let cur = -1;
+  let lock = false;
+
+  function go(n: number) {
+    n = Math.max(0, Math.min(wins.length - 1, n));
+    if (n === cur) return;
+    const dir = n > cur;
+    wins.forEach((w, i) => {
+      w.classList.remove('out');
+      if (i === cur) {
+        w.classList.remove('on');
+        if (dir) w.classList.add('out');
+      }
+    });
+    const w = wins[n];
+    w.style.transition = 'none';
+    w.style.transform = dir || cur < 0 ? 'translateY(28px)' : 'translateY(-28px)';
+    void w.offsetHeight;
+    w.style.transition = '';
+    w.style.transform = '';
+    w.scrollTop = 0;
+    w.classList.add('on');
+    cur = n;
+    navButtons.forEach((b, i) => b.classList.toggle('on', i === n));
+    mnavButtons.forEach((b, i) => b.classList.toggle('on', i === n));
+    setMenu(false);
+    mcurEl.textContent = '0' + (n + 1);
+    mtitleEl.textContent = w.dataset.title ?? '';
+    curEl.textContent = '0' + (n + 1);
+    prevBtn.disabled = n === 0;
+    nextBtn.disabled = n === wins.length - 1;
+    progress.style.width = ((n + 1) / wins.length) * 100 + '%';
+    try { localStorage.setItem(KEY, String(n)); } catch {}
+    lock = true;
+    setTimeout(() => (lock = false), 900);
+  }
+
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-go]');
+    if (b) go(Number(b.dataset.go));
+  });
+  prevBtn.onclick = () => go(cur - 1);
+  nextBtn.onclick = () => go(cur + 1);
+
+  document.addEventListener('keydown', (e) => {
+    if (/INPUT|TEXTAREA|SELECT/.test((e.target as HTMLElement).tagName)) return;
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') go(cur + 1);
+    if (e.key === 'ArrowUp' || e.key === 'PageUp') go(cur - 1);
+  });
+
+  stage.addEventListener(
+    'wheel',
+    (e) => {
+      if (lock || Math.abs(e.deltaY) < 30) return;
+      const w = wins[cur];
+      const atBottom = w.scrollTop + w.clientHeight >= w.scrollHeight - 2;
+      const atTop = w.scrollTop <= 0;
+      if (e.deltaY > 0 && atBottom) go(cur + 1);
+      else if (e.deltaY < 0 && atTop) go(cur - 1);
+    },
+    { passive: true }
+  );
+
+  let ty: number | null = null;
+  stage.addEventListener('touchstart', (e) => (ty = e.touches[0].clientY), { passive: true });
+  stage.addEventListener(
+    'touchend',
+    (e) => {
+      if (ty === null || lock) return;
+      const dy = ty - e.changedTouches[0].clientY;
+      ty = null;
+      if (Math.abs(dy) < 60) return;
+      const w = wins[cur];
+      if (dy > 0 && w.scrollTop + w.clientHeight >= w.scrollHeight - 2) go(cur + 1);
+      else if (dy < 0 && w.scrollTop <= 0) go(cur - 1);
+    },
+    { passive: true }
+  );
+
+  const form = document.getElementById('contactForm') as HTMLFormElement | null;
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const sentMsg = form.dataset.sent ?? 'Gracias.';
+    const errorMsg = form.dataset.error ?? 'Error.';
+    const sendingMsg = form.dataset.sending ?? '…';
+    const submitMsg = form.dataset.submit ?? 'Enviar';
+    const lang = form.dataset.lang ?? 'es';
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+    const data = {
+      name: (form.elements.namedItem('name') as HTMLInputElement)?.value ?? '',
+      email: (form.elements.namedItem('email') as HTMLInputElement)?.value ?? '',
+      area: (form.elements.namedItem('area') as HTMLSelectElement)?.value ?? '',
+      message: (form.elements.namedItem('message') as HTMLTextAreaElement)?.value ?? '',
+      lang,
+    };
+
+    if (btn) { btn.disabled = true; btn.textContent = sendingMsg; }
+
+    try {
+      const r = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!r.ok) throw new Error('request failed');
+      const wrap = document.getElementById('formWrap')!;
+      const p = document.createElement('div');
+      p.className = 'sent';
+      p.textContent = sentMsg;
+      wrap.replaceChildren(p);
+    } catch {
+      if (btn) { btn.disabled = false; btn.textContent = submitMsg; }
+      let note = form.querySelector<HTMLElement>('.form-error');
+      if (!note) {
+        note = document.createElement('div');
+        note.className = 'form-error';
+        form.appendChild(note);
+      }
+      note.textContent = errorMsg;
+    }
+  });
+
+  let start = 0;
+  try { start = Number(localStorage.getItem(KEY)) || 0; } catch {}
+  if (location.hash) {
+    const idx = wins.findIndex((w) => '#' + w.dataset.title?.toLowerCase() === location.hash.toLowerCase());
+    if (idx >= 0) start = idx;
+  }
+  go(start);
+</script>
