@@ -185,6 +185,9 @@ importers:
       '@astrojs/cloudflare':
         specifier: ^14.4.9
         version: 14.4.9(astro@7.4.13(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(esbuild@0.28.2)(jiti@2.7.0)(workerd@1.20261127.1)(wrangler@4.169.1)(yaml@2.9.1)
+      wrangler:
+        specifier: ^4.169.1
+        version: 4.169.1
 
 packages:
 
